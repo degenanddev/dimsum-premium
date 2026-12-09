@@ -69,9 +69,9 @@ function AppShell() {
   }
 
   return (
-  <>
+    <>
       <SiteHeader />
-      <main>
+      <main className="overflow-x-hidden">
         <Hero />
         <WhyUs />
         <MenuSection />

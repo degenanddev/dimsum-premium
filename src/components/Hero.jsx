@@ -4,6 +4,9 @@ import { SHOP } from '../config/shop.js';
 import { useMotionPrefs } from '../hooks/useMotionPrefs.js';
 import CurvedDivider from './CurvedDivider.jsx';
 
+const PINCH_DURATION = 5;
+const PINCH_DELAY = 1;
+
 export default function Hero() {
   const { reduceMotion } = useMotionPrefs();
 
@@ -33,7 +36,8 @@ export default function Hero() {
             {SHOP.tagline}
           </p>
           <p className="mt-5 max-w-md text-base text-white/85 md:text-lg">
-            Dimsum 3D-fresh dikukus sesuai jadwal — pilih rasa, bayar QRIS, ambil atau antar.
+            Dimsum homemade dikukus fresh sesuai jadwal — pilih rasa, bayar QRIS, ambil atau
+            antar.
           </p>
           <a
             href="#menu"
@@ -50,7 +54,7 @@ export default function Hero() {
           animate={{ opacity: 1, scale: 1 }}
           transition={{ delay: 0.15, duration: 0.65 }}
         >
-          <div className="absolute bottom-[8%] left-1/2 h-8 w-[55%] -translate-x-1/2 food-ground-shadow" />
+          <div className="absolute bottom-[8%] left-1/2 h-10 w-[58%] -translate-x-1/2 food-ground-shadow" />
 
           <motion.div
             animate={reduceMotion ? undefined : { y: [0, -14, 0] }}
@@ -88,64 +92,56 @@ export default function Hero() {
             )}
           </motion.div>
 
-          {/* Chopsticks + single dimsum pinch loop */}
-          <motion.div
-            className="pointer-events-none absolute inset-0 z-20"
-            animate={
-              reduceMotion
-                ? undefined
-                : {
-                    opacity: [0, 1, 1, 1, 0],
-                  }
-            }
-            transition={{
-              duration: 5.5,
-              repeat: Infinity,
-              repeatDelay: 1.2,
-              times: [0, 0.12, 0.5, 0.85, 1],
-            }}
-          >
+          {/* Pinch + lift: shared anchor center-right on steamer */}
+          <div className="pointer-events-none absolute inset-0 z-20">
+            <motion.div
+              className="absolute left-[54%] top-[52%] h-0 w-0"
+              animate={
+                reduceMotion
+                  ? undefined
+                  : {
+                      y: [0, 0, 0, -52, 0],
+                      scale: [1, 1, 0.96, 1.04, 1],
+                    }
+              }
+              transition={{
+                duration: PINCH_DURATION,
+                repeat: Infinity,
+                repeatDelay: PINCH_DELAY,
+                times: [0, 0.38, 0.48, 0.72, 1],
+                ease: [0.45, 0.05, 0.2, 1],
+              }}
+            >
+              <img
+                src="/images/hero/single-dimsum.png"
+                alt=""
+                className="absolute bottom-0 left-1/2 w-[min(38vw,9.5rem)] max-w-none -translate-x-1/2 food-shadow hero-food-pop"
+              />
+            </motion.div>
+
             <motion.img
               src="/images/hero/chopsticks.png"
               alt=""
-              className="absolute right-[6%] top-[22%] w-[42%] max-w-[200px] food-shadow"
+              className="absolute left-[22%] top-[18%] w-[min(52vw,13rem)] max-w-none origin-bottom-right food-shadow"
               animate={
                 reduceMotion
                   ? undefined
                   : {
-                      x: [90, 12, 8, 8, 90],
-                      y: [-40, 28, 8, -55, -40],
-                      rotate: [35, -8, -12, -18, 35],
+                      x: [110, 18, 10, 10, 110],
+                      y: [-30, 22, 14, -38, -30],
+                      rotate: [48, -6, -14, -18, 48],
+                      scale: [1.05, 1, 0.98, 1.02, 1.05],
                     }
               }
               transition={{
-                duration: 5.5,
+                duration: PINCH_DURATION,
                 repeat: Infinity,
-                repeatDelay: 1.2,
+                repeatDelay: PINCH_DELAY,
+                times: [0, 0.38, 0.48, 0.72, 1],
                 ease: [0.45, 0.05, 0.2, 1],
               }}
             />
-            <motion.img
-              src="/images/hero/single-dimsum.png"
-              alt=""
-              className="absolute left-[28%] top-[48%] w-[26%] max-w-[130px] food-shadow"
-              animate={
-                reduceMotion
-                  ? undefined
-                  : {
-                      y: [0, 0, 0, -48, 0],
-                      scale: [1, 1, 1, 1.05, 1],
-                    }
-              }
-              transition={{
-                duration: 5.5,
-                repeat: Infinity,
-                repeatDelay: 1.2,
-                times: [0, 0.45, 0.55, 0.82, 1],
-                ease: [0.45, 0.05, 0.2, 1],
-              }}
-            />
-          </motion.div>
+          </div>
 
           <motion.a
             href="#menu"

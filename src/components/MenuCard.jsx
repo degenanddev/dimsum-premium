@@ -25,67 +25,59 @@ export default function MenuCard({ item, index = 0 }) {
   }
 
   return (
-    <motion.article
-      layout
-      onHoverStart={() => setHovered(true)}
-      onHoverEnd={() => setHovered(false)}
-      className="group relative flex h-full min-w-[min(100%,280px)] flex-col snap-center md:min-w-0"
-      initial={reduceMotion ? false : { opacity: 0, y: 30 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: '-40px' }}
-      transition={{ delay: index * 0.06, duration: 0.45 }}
-      whileHover={reduceMotion ? undefined : { y: -8, rotate: hovered ? -1.2 : 0 }}
+    <article
+      onMouseEnter={() => setHovered(true)}
+      onMouseLeave={() => setHovered(false)}
+      className="group relative mx-auto flex w-full max-w-[300px] flex-col md:max-w-none"
       style={{ '--accent': item.accent, '--accent-soft': item.accentSoft }}
     >
       <motion.div
-        animate={reduceMotion ? undefined : { y: [0, -6, 0] }}
-        transition={{ duration: 4 + index * 0.3, repeat: Infinity, ease: 'easeInOut' }}
-        className="relative -mb-14 flex justify-center px-4 pt-2"
+        animate={reduceMotion ? undefined : { y: [0, -10, 0] }}
+        transition={{ duration: 3.8 + index * 0.25, repeat: Infinity, ease: 'easeInOut' }}
+        className="relative z-10 -mb-[4.5rem] flex justify-center px-2"
         ref={imgWrapRef}
       >
-        <div className="absolute bottom-2 h-6 w-[70%] food-ground-shadow" />
+        <div className="absolute bottom-3 h-8 w-[85%] food-ground-shadow opacity-90" />
         <MenuImage
           item={item}
-          className="relative z-10 h-44 w-44 transition-transform duration-500 group-hover:scale-105 sm:h-48 sm:w-48"
+          className="relative z-10 w-[78%] max-w-[240px] min-w-[160px] transition-transform duration-500 group-hover:scale-[1.06] group-active:scale-[1.03]"
         />
         {!reduceMotion && (
           <motion.img
             src="/images/hero/chopsticks.png"
             alt=""
             aria-hidden
-            className="pointer-events-none absolute -right-1 top-6 z-20 w-28 food-shadow opacity-0"
+            className="pointer-events-none absolute right-0 top-2 z-20 w-[42%] max-w-[7.5rem] food-shadow"
             animate={{
               opacity: hovered ? 1 : 0,
-              x: hovered ? 6 : 48,
-              y: hovered ? -8 : -32,
-              rotate: hovered ? -14 : 22,
+              x: hovered ? 4 : 40,
+              y: hovered ? -4 : -28,
+              rotate: hovered ? -16 : 24,
             }}
             transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
           />
         )}
       </motion.div>
 
-      <div
-        className="flex flex-1 flex-col rounded-3xl border border-white/60 px-4 pb-5 pt-16 shadow-xl shadow-magenta-900/10"
-        style={{ background: `linear-gradient(165deg, ${item.accentSoft} 0%, #fff 55%)` }}
+      <motion.div
+        whileHover={reduceMotion ? undefined : { y: -6 }}
+        className="flex flex-1 flex-col rounded-3xl border border-white/70 px-3.5 pb-4 pt-[4.75rem] shadow-2xl shadow-magenta-900/15 sm:px-4 sm:pb-5"
+        style={{ background: `linear-gradient(165deg, ${item.accentSoft} 0%, #fff 58%)` }}
       >
-        <h3 className="font-display text-xl font-bold text-plum-950">{item.name}</h3>
-        <p className="mt-1 flex-1 text-sm text-plum-950/70">{item.description}</p>
+        <h3 className="font-display text-lg font-bold leading-tight text-plum-950 sm:text-xl">
+          {item.name}
+        </h3>
+        <p className="mt-1 line-clamp-2 flex-1 text-xs leading-snug text-plum-950/70 sm:text-sm">
+          {item.description}
+        </p>
 
-        <motion.p
-          key={unitPrice}
-          className="mt-4 font-display text-3xl font-extrabold"
-          style={{ color: item.accent }}
-          initial={reduceMotion ? false : { scale: 0.92 }}
-          animate={{ scale: 1 }}
-        >
+        <p className="mt-3 font-display text-2xl font-extrabold sm:mt-4 sm:text-3xl" style={{ color: item.accent }}>
           {formatRupiah(unitPrice)}
-          <span className="ml-1 text-sm font-medium text-plum-950/50">/ box</span>
-        </motion.p>
+          <span className="ml-1 text-xs font-medium text-plum-950/50 sm:text-sm">/ box</span>
+        </p>
 
-        <motion.div
-          layout
-          className="mt-3 flex rounded-full p-1"
+        <div
+          className="mt-2.5 flex rounded-full p-0.5 sm:mt-3 sm:p-1"
           style={{ backgroundColor: `${item.accent}22` }}
           role="group"
           aria-label="Ukuran box"
@@ -97,65 +89,59 @@ export default function MenuCard({ item, index = 0 }) {
                 key={b.id}
                 type="button"
                 onClick={() => setBoxSizeId(b.id)}
-                className={`relative flex-1 rounded-full px-3 py-2 text-xs font-bold transition sm:text-sm ${
+                className={`relative min-w-0 flex-1 rounded-full px-2 py-2 text-[11px] font-bold sm:px-3 sm:text-sm ${
                   active ? 'text-white' : 'text-plum-950/70'
                 }`}
                 aria-pressed={active}
               >
-                {active && !reduceMotion && (
-                  <motion.span
-                    layoutId={`pill-${item.id}`}
-                    className="absolute inset-0 rounded-full"
-                    style={{ backgroundColor: item.accent }}
-                    transition={{ type: 'spring', stiffness: 380, damping: 28 }}
-                  />
-                )}
-                {active && reduceMotion && (
+                {active && (
                   <span
                     className="absolute inset-0 rounded-full"
                     style={{ backgroundColor: item.accent }}
                   />
                 )}
-                <span className="relative">{b.label}</span>
+                <span className="relative whitespace-nowrap">{b.label}</span>
               </button>
             );
           })}
-        </motion.div>
+        </div>
 
-        <div className="mt-4 flex items-center justify-between gap-2">
-          <motion.div layout className="flex items-center rounded-full bg-white/80 shadow-inner">
+        <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
+          <div className="flex items-center rounded-full bg-white/90 shadow-inner">
             <button
               type="button"
-              className="rounded-full p-2.5 text-plum-950 hover:bg-white"
+              className="rounded-full p-2 text-plum-950"
               aria-label="Kurangi jumlah"
               onClick={() => setQty((q) => Math.max(1, q - 1))}
             >
               <Minus className="h-4 w-4" />
             </button>
-            <span className="min-w-[2rem] text-center text-sm font-bold">{qty}</span>
+            <span className="min-w-[1.75rem] text-center text-sm font-bold">{qty}</span>
             <button
               type="button"
-              className="rounded-full p-2.5 text-plum-950 hover:bg-white"
+              className="rounded-full p-2 text-plum-950"
               aria-label="Tambah jumlah"
               onClick={() => setQty((q) => Math.min(99, q + 1))}
             >
               <Plus className="h-4 w-4" />
             </button>
-          </motion.div>
-          <span className="text-sm font-bold text-plum-950/80">{formatRupiah(unitPrice * qty)}</span>
+          </div>
+          <span className="ml-auto shrink-0 text-xs font-bold text-plum-950/80 sm:text-sm">
+            {formatRupiah(unitPrice * qty)}
+          </span>
         </div>
 
         <motion.button
           type="button"
           whileTap={reduceMotion ? undefined : { scale: 0.97 }}
           onClick={handleAdd}
-          className="mt-4 flex w-full items-center justify-center gap-2 rounded-2xl py-3.5 text-sm font-bold text-white shadow-lg"
-          style={{ backgroundColor: item.accent, boxShadow: `0 14px 30px ${item.accent}44` }}
+          className="mt-3 flex w-full items-center justify-center gap-2 rounded-2xl py-3 text-sm font-bold text-white shadow-lg sm:mt-4 sm:py-3.5"
+          style={{ backgroundColor: item.accent, boxShadow: `0 16px 36px ${item.accent}55` }}
         >
-          <ShoppingBag className="h-4 w-4" aria-hidden />
-          Tambah ke keranjang
+          <ShoppingBag className="h-4 w-4 shrink-0" aria-hidden />
+          <span className="truncate">Tambah ke keranjang</span>
         </motion.button>
-      </div>
-    </motion.article>
+      </motion.div>
+    </article>
   );
 }

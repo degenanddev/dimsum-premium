@@ -17,6 +17,11 @@
     scroll-behavior: smooth;
   }
 
+  html,
+  body {
+    @apply overflow-x-hidden;
+  }
+
   body {
     @apply bg-cream-50 text-plum-950 antialiased font-sans;
   }
@@ -45,8 +50,13 @@
   }
 
   .food-shadow {
-    filter: drop-shadow(0 22px 18px rgba(45, 6, 51, 0.28))
-      drop-shadow(0 8px 10px rgba(181, 23, 158, 0.15));
+    filter: drop-shadow(0 28px 22px rgba(45, 6, 51, 0.35))
+      drop-shadow(0 10px 14px rgba(181, 23, 158, 0.22));
+  }
+
+  .hero-food-pop {
+    filter: drop-shadow(0 32px 26px rgba(0, 0, 0, 0.45))
+      drop-shadow(0 12px 16px rgba(255, 107, 53, 0.35));
   }
 
   .food-ground-shadow {
