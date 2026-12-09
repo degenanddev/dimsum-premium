@@ -4,7 +4,7 @@ import { SHOP } from '../config/shop.js';
 import { TIME_SLOTS } from '../config/booking.js';
 import { useCart } from '../context/CartContext.jsx';
 import { formatRupiah } from '../lib/format.js';
-import { formatDateInputValue, getMinBookingDate, isDateAllowed } from '../lib/booking-dates.js';
+import { getMinBookingDateString, validateBookingDate } from '../lib/booking-dates.js';
 import { isValidIndonesianPhone } from '../lib/phone.js';
 
 const inputClass =
@@ -12,7 +12,7 @@ const inputClass =
 
 export default function CheckoutForm({ onBack, onOrderCreated }) {
   const { lines, enrichedLines, subtotal } = useCart();
-  const minDate = useMemo(() => formatDateInputValue(getMinBookingDate()), []);
+  const minDate = useMemo(() => getMinBookingDateString(), []);
 
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
@@ -39,8 +39,9 @@ export default function CheckoutForm({ onBack, onOrderCreated }) {
       setError('Nomor WhatsApp tidak valid (gunakan 08… atau +62…).');
       return;
     }
-    if (!isDateAllowed(bookingDate)) {
-      setError('Tanggal tidak tersedia. Pilih hari lain.');
+    const dateCheck = validateBookingDate(bookingDate);
+    if (!dateCheck.ok) {
+      setError(dateCheck.error);
       return;
     }
     if (fulfillment === 'delivery' && address.trim().length < 5) {

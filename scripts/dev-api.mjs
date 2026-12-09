@@ -33,6 +33,7 @@ const server = http.createServer(async (req, res) => {
 
   const wrap = {
     method: req.method,
+    headers: req.headers,
     on: req.on.bind(req),
     body: null,
   };
