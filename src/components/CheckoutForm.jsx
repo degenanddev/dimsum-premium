@@ -8,7 +8,7 @@ import { getMinBookingDateString, validateBookingDate } from '../lib/booking-dat
 import { isValidIndonesianPhone } from '../lib/phone.js';
 
 const inputClass =
-  'mt-1 w-full rounded-lg border border-cream-200 bg-white px-3 py-2.5 text-sm focus:border-orange-500';
+  'mt-1 w-full rounded-2xl border border-magenta-600/15 bg-white/90 px-4 py-3 text-sm shadow-inner focus:border-magenta-600 focus:outline-none';
 
 export default function CheckoutForm({ onBack, onOrderCreated }) {
   const { lines, enrichedLines, subtotal } = useCart();
@@ -79,19 +79,19 @@ export default function CheckoutForm({ onBack, onOrderCreated }) {
   }
 
   return (
-    <div className="min-h-screen bg-cream-50 px-5 py-8 pb-28">
+    <div className="min-h-screen bg-gradient-to-b from-magenta-700 via-plum-950 to-plum-950 px-5 py-8 pb-28 text-white">
       <div className="mx-auto max-w-lg">
         <button
           type="button"
           onClick={onBack}
-          className="mb-6 flex items-center gap-1 text-sm font-medium text-brown-700 hover:text-orange-600"
+          className="mb-6 flex items-center gap-1 text-sm font-medium text-white/80 hover:text-orange-pop"
         >
           <ArrowLeft className="h-4 w-4" aria-hidden /> Kembali ke menu
         </button>
 
-        <h1 className="text-2xl font-bold text-brown-800">Pre-order &amp; checkout</h1>
+        <h1 className="font-display text-3xl font-extrabold">Pre-order &amp; checkout</h1>
 
-        <ul className="mt-4 space-y-2 rounded-xl border border-cream-200 bg-white p-4 text-sm">
+        <ul className="glass mt-6 space-y-2 rounded-3xl p-5 text-sm text-white">
           {enrichedLines.map((l) => (
             <li key={`${l.menuItemId}-${l.boxSizeId}`} className="flex justify-between gap-2">
               <span>
@@ -101,20 +101,20 @@ export default function CheckoutForm({ onBack, onOrderCreated }) {
             </li>
           ))}
           {deliveryFee > 0 && (
-            <li className="flex justify-between text-brown-600">
+            <li className="flex justify-between text-plum-950/60">
               <span>Biaya antar</span>
               <span>{formatRupiah(deliveryFee)}</span>
             </li>
           )}
-          <li className="flex justify-between border-t border-cream-100 pt-2 font-bold">
+          <li className="flex justify-between border-t border-white/20 pt-2 font-bold">
             <span>Total</span>
-            <span className="text-orange-600">{formatRupiah(total)}</span>
+            <span className="font-display text-orange-pop">{formatRupiah(total)}</span>
           </li>
         </ul>
 
-        <form className="mt-6 space-y-4" onSubmit={handleSubmit} noValidate>
+        <form className="mt-6 space-y-4 rounded-3xl bg-cream-50 p-5 text-plum-950 shadow-xl" onSubmit={handleSubmit} noValidate>
           <div>
-            <label htmlFor="co-name" className="text-sm font-medium text-brown-800">
+            <label htmlFor="co-name" className="text-sm font-medium text-plum-950">
               Nama lengkap
             </label>
             <input
@@ -127,7 +127,7 @@ export default function CheckoutForm({ onBack, onOrderCreated }) {
             />
           </div>
           <div>
-            <label htmlFor="co-phone" className="text-sm font-medium text-brown-800">
+            <label htmlFor="co-phone" className="text-sm font-medium text-plum-950">
               Nomor WhatsApp
             </label>
             <input
@@ -142,7 +142,7 @@ export default function CheckoutForm({ onBack, onOrderCreated }) {
             />
           </div>
           <fieldset>
-            <legend className="text-sm font-medium text-brown-800">Pengambilan</legend>
+            <legend className="text-sm font-medium text-plum-950">Pengambilan</legend>
             <div className="mt-2 flex flex-wrap gap-4">
               <label className="flex items-center gap-2 text-sm">
                 <input
@@ -168,7 +168,7 @@ export default function CheckoutForm({ onBack, onOrderCreated }) {
           </fieldset>
           {fulfillment === 'delivery' && (
             <div>
-              <label htmlFor="co-address" className="text-sm font-medium text-brown-800">
+              <label htmlFor="co-address" className="text-sm font-medium text-plum-950">
                 Alamat lengkap
               </label>
               <textarea
@@ -181,7 +181,7 @@ export default function CheckoutForm({ onBack, onOrderCreated }) {
             </div>
           )}
           <div>
-            <label htmlFor="co-date" className="text-sm font-medium text-brown-800">
+            <label htmlFor="co-date" className="text-sm font-medium text-plum-950">
               Tanggal pre-order
             </label>
             <input
@@ -195,7 +195,7 @@ export default function CheckoutForm({ onBack, onOrderCreated }) {
             />
           </div>
           <div>
-            <label htmlFor="co-slot" className="text-sm font-medium text-brown-800">
+            <label htmlFor="co-slot" className="text-sm font-medium text-plum-950">
               Slot waktu
             </label>
             <select
@@ -212,7 +212,7 @@ export default function CheckoutForm({ onBack, onOrderCreated }) {
             </select>
           </div>
           <div>
-            <label htmlFor="co-notes" className="text-sm font-medium text-brown-800">
+            <label htmlFor="co-notes" className="text-sm font-medium text-plum-950">
               Catatan (opsional)
             </label>
             <textarea
@@ -233,7 +233,7 @@ export default function CheckoutForm({ onBack, onOrderCreated }) {
           <button
             type="submit"
             disabled={loading || enrichedLines.length === 0}
-            className="flex w-full items-center justify-center gap-2 rounded-xl bg-orange-500 py-3.5 font-semibold text-white transition hover:bg-orange-600 disabled:opacity-50"
+            className="flex w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-magenta-600 to-orange-pop py-3.5 font-bold text-white shadow-lg disabled:opacity-50"
           >
             {loading ? <Loader2 className="h-5 w-5 animate-spin" aria-hidden /> : null}
             Bayar dengan QRIS

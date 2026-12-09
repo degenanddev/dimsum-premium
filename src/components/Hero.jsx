@@ -1,47 +1,175 @@
-import { ChevronDown } from 'lucide-react';
+import { motion } from 'framer-motion';
+import { ArrowRight, Sparkles } from 'lucide-react';
 import { SHOP } from '../config/shop.js';
+import { useMotionPrefs } from '../hooks/useMotionPrefs.js';
+import CurvedDivider from './CurvedDivider.jsx';
 
 export default function Hero() {
+  const { reduceMotion } = useMotionPrefs();
+
+  const floatTransition = reduceMotion
+    ? undefined
+    : { duration: 5, repeat: Infinity, ease: 'easeInOut' };
+
   return (
-    <section className="relative overflow-hidden bg-cream-100" aria-labelledby="hero-heading">
-      <div className="mx-auto grid max-w-6xl gap-0 md:grid-cols-2 md:gap-8">
-        <div className="relative order-2 flex flex-col justify-center px-5 py-10 md:order-1 md:px-8 md:py-16">
-          <p className="text-sm font-semibold uppercase tracking-widest text-orange-600">
-            Pre-order
+    <section className="relative overflow-hidden bg-gradient-to-br from-magenta-700 via-magenta-600 to-plum-950 text-white">
+      <div className="pointer-events-none absolute -left-20 top-10 h-72 w-72 rounded-full bg-orange-pop/30 blur-3xl" />
+      <div className="pointer-events-none absolute -right-16 bottom-20 h-80 w-80 rounded-full bg-white/10 blur-3xl" />
+
+      <div className="relative mx-auto grid max-w-6xl gap-10 px-5 pb-8 pt-10 md:grid-cols-2 md:items-center md:px-8 md:pb-4 md:pt-16">
+        <motion.div
+          initial={reduceMotion ? false : { opacity: 0, y: 24 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6 }}
+        >
+          <p className="flex items-center gap-2 text-sm font-medium uppercase tracking-[0.2em] text-white/80">
+            <Sparkles className="h-4 w-4 text-orange-pop" aria-hidden />
+            Pre-order homemade
           </p>
-          <h1
-            id="hero-heading"
-            className="mt-2 text-3xl font-bold leading-tight text-brown-800 sm:text-4xl md:text-5xl"
-          >
+          <h1 className="font-display mt-3 text-balance text-4xl font-extrabold leading-[1.05] tracking-tight sm:text-5xl md:text-6xl">
             {SHOP.name}
           </h1>
-          <p className="mt-2 text-xl font-semibold text-orange-500 sm:text-2xl">{SHOP.tagline}</p>
-          <p className="mt-4 max-w-md text-base text-brown-700">
-            Dimsum homemade fresh — pesan online, bayar QRIS, pilih jadwal ambil atau antar.
+          <p className="mt-2 font-display text-3xl font-bold text-orange-pop sm:text-4xl">
+            {SHOP.tagline}
+          </p>
+          <p className="mt-5 max-w-md text-base text-white/85 md:text-lg">
+            Dimsum 3D-fresh dikukus sesuai jadwal — pilih rasa, bayar QRIS, ambil atau antar.
           </p>
           <a
             href="#menu"
-            className="mt-8 inline-flex w-fit items-center gap-2 rounded-full bg-orange-500 px-6 py-3 text-base font-semibold text-white shadow-md transition hover:bg-orange-600"
+            className="mt-8 inline-flex items-center gap-2 rounded-full bg-orange-pop px-7 py-3.5 text-base font-bold text-white shadow-lg shadow-orange-pop/40 transition hover:scale-[1.02] hover:bg-[#ff7f4f]"
           >
             Lihat menu
-            <ChevronDown className="h-5 w-5" aria-hidden />
+            <ArrowRight className="h-5 w-5" aria-hidden />
           </a>
-        </div>
-        <div className="relative order-1 aspect-[4/3] md:order-2 md:aspect-auto md:min-h-[420px]">
-          <picture>
-            <source type="image/webp" srcSet="/images/hero.webp" />
-            <img
-              src="/images/hero.png"
-              alt="Dimsum Premium — poster produk dengan siomay topping mentai dan kani"
-              width={1400}
-              height={1050}
-              fetchPriority="high"
-              decoding="async"
-              className="h-full w-full object-cover object-center"
+        </motion.div>
+
+        <motion.div
+          className="relative mx-auto aspect-square w-full max-w-md md:max-w-none"
+          initial={reduceMotion ? false : { opacity: 0, scale: 0.94 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ delay: 0.15, duration: 0.65 }}
+        >
+          <div className="absolute bottom-[8%] left-1/2 h-8 w-[55%] -translate-x-1/2 food-ground-shadow" />
+
+          <motion.div
+            animate={reduceMotion ? undefined : { y: [0, -14, 0] }}
+            transition={floatTransition}
+            className="relative z-10"
+          >
+            <picture>
+              <source type="image/webp" srcSet="/images/hero/steamer-hero.webp" />
+              <img
+                src="/images/hero/steamer-hero.png"
+                alt="Keranjang kukusan berisi aneka dimsum premium"
+                width={1280}
+                height={720}
+                fetchPriority="high"
+                decoding="async"
+                className="mx-auto w-full max-w-lg food-shadow"
+              />
+            </picture>
+            {!reduceMotion && (
+              <div className="pointer-events-none absolute left-[38%] top-[18%] flex gap-3">
+                {[0, 1, 2].map((i) => (
+                  <motion.span
+                    key={i}
+                    className="h-10 w-2 rounded-full bg-white/25 blur-[1px]"
+                    animate={{ y: [0, -18, 0], opacity: [0.2, 0.55, 0.15] }}
+                    transition={{
+                      duration: 3.2,
+                      repeat: Infinity,
+                      delay: i * 0.45,
+                      ease: 'easeInOut',
+                    }}
+                  />
+                ))}
+              </div>
+            )}
+          </motion.div>
+
+          {/* Chopsticks + single dimsum pinch loop */}
+          <motion.div
+            className="pointer-events-none absolute inset-0 z-20"
+            animate={
+              reduceMotion
+                ? undefined
+                : {
+                    opacity: [0, 1, 1, 1, 0],
+                  }
+            }
+            transition={{
+              duration: 5.5,
+              repeat: Infinity,
+              repeatDelay: 1.2,
+              times: [0, 0.12, 0.5, 0.85, 1],
+            }}
+          >
+            <motion.img
+              src="/images/hero/chopsticks.png"
+              alt=""
+              className="absolute right-[6%] top-[22%] w-[42%] max-w-[200px] food-shadow"
+              animate={
+                reduceMotion
+                  ? undefined
+                  : {
+                      x: [90, 12, 8, 8, 90],
+                      y: [-40, 28, 8, -55, -40],
+                      rotate: [35, -8, -12, -18, 35],
+                    }
+              }
+              transition={{
+                duration: 5.5,
+                repeat: Infinity,
+                repeatDelay: 1.2,
+                ease: [0.45, 0.05, 0.2, 1],
+              }}
             />
-          </picture>
-        </div>
+            <motion.img
+              src="/images/hero/single-dimsum.png"
+              alt=""
+              className="absolute left-[28%] top-[48%] w-[26%] max-w-[130px] food-shadow"
+              animate={
+                reduceMotion
+                  ? undefined
+                  : {
+                      y: [0, 0, 0, -48, 0],
+                      scale: [1, 1, 1, 1.05, 1],
+                    }
+              }
+              transition={{
+                duration: 5.5,
+                repeat: Infinity,
+                repeatDelay: 1.2,
+                times: [0, 0.45, 0.55, 0.82, 1],
+                ease: [0.45, 0.05, 0.2, 1],
+              }}
+            />
+          </motion.div>
+
+          <motion.a
+            href="#menu"
+            className="glass absolute bottom-6 right-0 z-30 flex max-w-[220px] items-center gap-3 rounded-3xl px-4 py-3 text-left shadow-xl md:bottom-10 md:right-4"
+            animate={reduceMotion ? undefined : { y: [0, -6, 0] }}
+            transition={{ duration: 4.5, repeat: Infinity, ease: 'easeInOut' }}
+          >
+            <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-orange-pop text-lg">
+              🥟
+            </span>
+            <span>
+              <span className="block text-xs font-semibold uppercase tracking-wide text-white/75">
+                Siap order?
+              </span>
+              <span className="font-display text-lg font-bold leading-tight">Pesan Sekarang</span>
+            </span>
+            <span className="ml-auto flex h-9 w-9 items-center justify-center rounded-full bg-white text-magenta-700">
+              <ArrowRight className="h-4 w-4" aria-hidden />
+            </span>
+          </motion.a>
+        </motion.div>
       </div>
+
+      <CurvedDivider />
     </section>
   );
 }

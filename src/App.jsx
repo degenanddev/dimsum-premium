@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { CartProvider, useCart } from './context/CartContext.jsx';
+import { FlyCartProvider } from './context/FlyCartContext.jsx';
 import SiteHeader from './components/SiteHeader.jsx';
 import Hero from './components/Hero.jsx';
 import WhyUs from './components/WhyUs.jsx';
@@ -69,7 +70,7 @@ function AppShell() {
 
   return (
   <>
-      <SiteHeader hidden={false} />
+      <SiteHeader />
       <main>
         <Hero />
         <WhyUs />
@@ -87,7 +88,9 @@ function AppShell() {
 export default function App() {
   return (
     <CartProvider>
-      <AppShell />
+      <FlyCartProvider>
+        <AppShell />
+      </FlyCartProvider>
     </CartProvider>
   );
 }

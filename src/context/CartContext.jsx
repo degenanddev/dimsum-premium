@@ -24,6 +24,7 @@ function loadCart() {
 export function CartProvider({ children }) {
   const [lines, setLines] = useState(() => loadCart());
   const [drawerOpen, setDrawerOpen] = useState(false);
+  const [badgeBump, setBadgeBump] = useState(0);
 
   useEffect(() => {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(lines));
@@ -71,6 +72,10 @@ export function CartProvider({ children }) {
 
   const clearCart = useCallback(() => setLines([]), []);
 
+  const bumpCartBadge = useCallback(() => {
+    setBadgeBump((n) => n + 1);
+  }, []);
+
   const itemCount = useMemo(
     () => lines.reduce((sum, l) => sum + l.quantity, 0),
     [lines],
@@ -106,6 +111,8 @@ export function CartProvider({ children }) {
       subtotal,
       drawerOpen,
       setDrawerOpen,
+      badgeBump,
+      bumpCartBadge,
       addItem,
       setQuantity,
       removeLine,
@@ -117,6 +124,8 @@ export function CartProvider({ children }) {
       itemCount,
       subtotal,
       drawerOpen,
+      badgeBump,
+      bumpCartBadge,
       addItem,
       setQuantity,
       removeLine,

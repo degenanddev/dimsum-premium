@@ -1,17 +1,10 @@
+import { motion } from 'framer-motion';
 import { ChefHat, Leaf, Sparkles } from 'lucide-react';
 import { SHOP } from '../config/shop.js';
 
 const BADGES = [
-  {
-    icon: Sparkles,
-    title: 'Selalu fresh',
-    text: 'Dimsum dikukus setelah dipesan — tidak stok lama.',
-  },
-  {
-    icon: ChefHat,
-    title: 'Homemade',
-    text: 'Dibuat di dapur rumah dengan resep keluarga.',
-  },
+  { icon: Sparkles, title: 'Selalu fresh', text: 'Dikukus setelah dipesan — bukan stok lama.' },
+  { icon: ChefHat, title: 'Homemade', text: 'Resep keluarga, dibuat dengan penuh perhatian.' },
 ];
 
 export default function WhyUs() {
@@ -20,29 +13,35 @@ export default function WhyUs() {
     badges.push({
       icon: Leaf,
       title: SHOP.halalClaimText,
-      text: 'Klaim bahan dapat disesuaikan di konfigurasi toko.',
+      text: 'Klaim dapat disesuaikan di konfigurasi toko.',
     });
   }
 
   return (
-    <section className="border-y border-cream-200 bg-white px-5 py-12" aria-labelledby="why-heading">
-      <h2 id="why-heading" className="text-center text-2xl font-bold text-brown-800">
-        Kenapa Dimsum Premium?
-      </h2>
-      <ul className="mx-auto mt-8 grid max-w-4xl gap-6 sm:grid-cols-3">
-        {badges.map(({ icon: Icon, title, text }) => (
-          <li
-            key={title}
-            className="rounded-2xl border border-cream-200 bg-cream-50 p-5 text-center shadow-sm transition hover:shadow-md"
-          >
-            <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-orange-500/15 text-orange-600">
-              <Icon className="h-6 w-6" aria-hidden />
-            </div>
-            <h3 className="mt-3 font-semibold text-brown-800">{title}</h3>
-            <p className="mt-1 text-sm text-brown-600">{text}</p>
-          </li>
-        ))}
-      </ul>
+    <section className="bg-cream-50 px-5 py-14" aria-labelledby="why-heading">
+      <div className="mx-auto max-w-6xl">
+        <h2 id="why-heading" className="font-display text-center text-2xl font-extrabold text-plum-950 md:text-3xl">
+          Kenapa {SHOP.name}?
+        </h2>
+        <ul className="mt-10 grid gap-5 sm:grid-cols-3">
+          {badges.map(({ icon: Icon, title, text }, i) => (
+            <motion.li
+              key={title}
+              className="rounded-3xl border border-magenta-600/10 bg-white p-6 shadow-lg shadow-magenta-900/5"
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: i * 0.08 }}
+            >
+              <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-magenta-600/15 text-magenta-600">
+                <Icon className="h-6 w-6" aria-hidden />
+              </div>
+              <h3 className="mt-4 font-display text-lg font-bold text-plum-950">{title}</h3>
+              <p className="mt-1 text-sm text-plum-950/65">{text}</p>
+            </motion.li>
+          ))}
+        </ul>
+      </div>
     </section>
   );
 }

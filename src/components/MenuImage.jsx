@@ -9,7 +9,7 @@ export default function MenuImage({ item, className = '', loading = 'lazy' }) {
         height={800}
         loading={loading}
         decoding="async"
-        className={className}
+        className={`food-shadow object-contain ${className}`}
       />
     </picture>
   );
