@@ -1,0 +1,27 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-cream-50: #fffaf3;
+  --color-cream-100: #fff3e4;
+  --color-cream-200: #ffe8cc;
+  --color-brown-800: #3d2914;
+  --color-brown-700: #5c3d1e;
+  --color-brown-600: #7a5230;
+  --color-orange-500: #e67e22;
+  --color-orange-600: #d35400;
+  --font-sans: 'DM Sans', system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-cream-50 text-brown-800 antialiased font-sans;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-orange-500;
+  }
+}
