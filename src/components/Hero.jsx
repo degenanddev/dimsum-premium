@@ -4,8 +4,14 @@ import { SHOP } from '../config/shop.js';
 import { useMotionPrefs } from '../hooks/useMotionPrefs.js';
 import CurvedDivider from './CurvedDivider.jsx';
 
-const PINCH_DURATION = 5;
-const PINCH_DELAY = 1;
+/** One loop: approach → pinch → lift → reset */
+const PINCH = {
+  duration: 5.2,
+  delay: 1.1,
+  times: [0, 0.32, 0.42, 0.5, 0.68, 1],
+};
+
+const easePinch = [0.42, 0.05, 0.2, 1];
 
 export default function Hero() {
   const { reduceMotion } = useMotionPrefs();
@@ -13,6 +19,16 @@ export default function Hero() {
   const floatTransition = reduceMotion
     ? undefined
     : { duration: 5, repeat: Infinity, ease: 'easeInOut' };
+
+  const pinchTransition = reduceMotion
+    ? undefined
+    : {
+        duration: PINCH.duration,
+        repeat: Infinity,
+        repeatDelay: PINCH.delay,
+        times: PINCH.times,
+        ease: easePinch,
+      };
 
   return (
     <section className="relative overflow-hidden bg-gradient-to-br from-magenta-700 via-magenta-600 to-plum-950 text-white">
@@ -29,13 +45,13 @@ export default function Hero() {
             <Sparkles className="h-4 w-4 text-orange-pop" aria-hidden />
             Pre-order homemade
           </p>
-          <h1 className="font-display mt-3 text-balance text-4xl font-extrabold leading-[1.05] tracking-tight sm:text-5xl md:text-6xl">
+          <h1 className="font-display mt-3 text-balance text-[2.125rem] font-extrabold leading-[1.05] tracking-tight sm:text-5xl md:text-6xl">
             {SHOP.name}
           </h1>
-          <p className="mt-2 font-display text-3xl font-bold text-orange-pop sm:text-4xl">
+          <p className="font-display mt-2 text-[1.65rem] font-bold tracking-tight text-orange-pop sm:text-4xl">
             {SHOP.tagline}
           </p>
-          <p className="mt-5 max-w-md text-base text-white/85 md:text-lg">
+          <p className="mt-5 max-w-md text-base leading-relaxed text-white/85 md:text-lg">
             Dimsum homemade dikukus fresh sesuai jadwal — pilih rasa, bayar QRIS, ambil atau
             antar.
           </p>
@@ -92,54 +108,42 @@ export default function Hero() {
             )}
           </motion.div>
 
-          {/* Pinch + lift: shared anchor center-right on steamer */}
+          {/* Pinch anchor: dimsum on steamer, chopsticks descend from above (tips down) */}
           <div className="pointer-events-none absolute inset-0 z-20">
             <motion.div
-              className="absolute left-[54%] top-[52%] h-0 w-0"
+              className="absolute left-[50%] top-[56%] h-0 w-0 -translate-x-1/2"
               animate={
                 reduceMotion
                   ? undefined
                   : {
-                      y: [0, 0, 0, -52, 0],
-                      scale: [1, 1, 0.96, 1.04, 1],
+                      y: [0, 0, 2, 2, -46, 0],
+                      scale: [1, 1, 0.97, 0.97, 1.03, 1],
                     }
               }
-              transition={{
-                duration: PINCH_DURATION,
-                repeat: Infinity,
-                repeatDelay: PINCH_DELAY,
-                times: [0, 0.38, 0.48, 0.72, 1],
-                ease: [0.45, 0.05, 0.2, 1],
-              }}
+              transition={pinchTransition}
             >
               <img
                 src="/images/hero/single-dimsum.png"
                 alt=""
-                className="absolute bottom-0 left-1/2 w-[min(38vw,9.5rem)] max-w-none -translate-x-1/2 food-shadow hero-food-pop"
+                className="absolute bottom-0 left-1/2 w-[min(36vw,9rem)] max-w-none -translate-x-1/2 food-shadow hero-food-pop"
               />
             </motion.div>
 
             <motion.img
               src="/images/hero/chopsticks.png"
               alt=""
-              className="absolute left-[22%] top-[18%] w-[min(52vw,13rem)] max-w-none origin-bottom-right food-shadow"
+              className="absolute left-1/2 top-[6%] w-[min(40vw,10.5rem)] max-w-none -translate-x-1/2 food-shadow"
+              style={{ transformOrigin: '50% 12%' }}
               animate={
                 reduceMotion
                   ? undefined
                   : {
-                      x: [110, 18, 10, 10, 110],
-                      y: [-30, 22, 14, -38, -30],
-                      rotate: [48, -6, -14, -18, 48],
-                      scale: [1.05, 1, 0.98, 1.02, 1.05],
+                      y: [-64, 6, 0, 2, -52, -64],
+                      x: [0, 0, -3, 3, -2, 0],
+                      rotate: [-2, 4, -3, 3, -4, -2],
                     }
               }
-              transition={{
-                duration: PINCH_DURATION,
-                repeat: Infinity,
-                repeatDelay: PINCH_DELAY,
-                times: [0, 0.38, 0.48, 0.72, 1],
-                ease: [0.45, 0.05, 0.2, 1],
-              }}
+              transition={pinchTransition}
             />
           </div>
 

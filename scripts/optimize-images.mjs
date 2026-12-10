@@ -48,15 +48,27 @@ const HERO_ASSETS = [
   { name: 'single-dimsum', max: 512 },
 ];
 
+const transparent = { r: 0, g: 0, b: 0, alpha: 0 };
+
+function loadHeroSource(name) {
+  const src = path.join(sourceHero, `${name}.png`);
+  let img = sharp(src);
+  // Source cutout is diagonal (tips BL, handles TR) → upright for pinch-from-above UI
+  if (name === 'chopsticks') {
+    // Thick handles up, thin tips down (source diagonal BL→TR)
+    img = img.rotate(-45, { background: transparent });
+  }
+  return img;
+}
+
 for (const asset of HERO_ASSETS) {
-  const src = path.join(sourceHero, `${asset.name}.png`);
   const resizeOpts = asset.height
     ? { width: asset.max, height: asset.height }
     : { width: asset.max, height: asset.max };
-  const base = sharp(src).resize({
+  const base = loadHeroSource(asset.name).resize({
     ...resizeOpts,
     fit: 'contain',
-    background: { r: 0, g: 0, b: 0, alpha: 0 },
+    background: transparent,
   });
   await base.clone().webp({ quality: 88 }).toFile(path.join(heroOutDir, `${asset.name}.webp`));
   await base.clone().png().toFile(path.join(heroOutDir, `${asset.name}.png`));
